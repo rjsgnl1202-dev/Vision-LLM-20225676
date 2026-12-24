@@ -9,8 +9,8 @@ base_option = python.BaseOptions(model_asset_path="src/models/MediaPipe/hand_lan
 options = vision.HandLandmarkerOptions(base_options=base_option, num_hands=2)
 hand_detector = vision.HandLandmarker.create_from_options(options)
 
-THUMB_TIP = 4   # 
-INDEX_TIP = 8   # 
+umji = 4   # 
+geomji = 8   # 
 
 signal_fingers = [
     (9, 10, 11),   # 
@@ -89,8 +89,8 @@ while True:
     if ball_found:
         for hand in result.hand_landmarks:
            
-            thumb = hand[THUMB_TIP]
-            index = hand[INDEX_TIP]
+            thumb = hand[umji]
+            index = hand[geomji]
             thumb_dist = np.hypot(thumb.x * w - x, thumb.y * h - y)  
             index_dist = np.hypot(index.x * w - x, index.y * h - y) 
 
@@ -121,7 +121,7 @@ while True:
         for p in hand:
             cv2.circle(frame, (int(p.x * w), int(p.y * h)), 5, (50, 50, 255), -1)
     if ball_found:
-        cv2.circle(frame, (int(x), int(y)), int(radius+25), (255, 0, 0), 3)
+        cv2.circle(frame, (int(x), int(y)), int(radius+25), (255, 0, 0), 3) 
 
     # BGR
     if stop:
