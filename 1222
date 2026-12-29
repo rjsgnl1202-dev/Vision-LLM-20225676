@@ -1,0 +1,30 @@
+def convert_bbox_coord(bbox):
+    x, y, w, h = bbox
+    return x, y, x + w, y + h
+
+
+def calculate_iou(bbox_a, bbox_b):
+    xa_1, ya_1, xa_2, ya_2 = bbox_a
+    xb_1, yb_1, xb_2, yb_2 = bbox_b
+
+    # 교집합 박스의 좌표
+    intersection_x1 = max(xa_1, xb_1)
+    intersection_y1 = max(ya_1, yb_1)
+    intersection_x2 = min(xa_2, xb_2)
+    intersection_y2 = min(ya_2, yb_2)
+
+    # 겹치지 않으면 음수가 되므로 0으로 처리
+    w = max(0, intersection_x2 - intersection_x1)
+    h = max(0, intersection_y2 - intersection_y1)
+    intersection_area = w * h
+
+    # 합집합 = A 넓이 + B 넓이 - 교집합
+    area_a = (xa_2 - xa_1) * (ya_2 - ya_1)
+    area_b = (xb_2 - xb_1) * (yb_2 - yb_1)
+    union_area = area_a + area_b - intersection_area
+
+    # 0으로 나누기 방지
+    if union_area == 0:
+        return 0.0
+
+    return intersection_area / union_area
