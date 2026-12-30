@@ -1,67 +1,10 @@
-def prune_low_conf(boxes, scores, conf_threshold=0.5):
-    pruned_boxes = []
-    pruned_scores = []
-
-    for box, score in zip(boxes, scores):
-        if score >= conf_threshold:
-            pruned_boxes.append(box)
-            pruned_scores.append(score)
-
-    return pruned_boxes, pruned_scores
-
-
-
-
-def apply_nms(boxes, scores, iou_threshold=0.5):
-    nms_boxes = []
-    nms_scores = []
-
-    # 점수가 높은 순서로 정렬한 인덱스
-    order = np.argsort(scores)[::-1].tolist()
-
-    while len(order) > 0:
-        # 남은 박스 중 1등을 저장
-        best = order.pop(0)
-        nms_boxes.append(boxes[best])
-        nms_scores.append(scores[best])
-
-        # 1등과 많이 겹치는 박스는 제거하고 나머지만 남김
-        remaining = []
-        for i in order:
-            if calculate_iou(boxes[best], boxes[i]) <= iou_threshold:
-                remaining.append(i)
-        order = remaining
-
-    return nms_boxes, nms_scores
-
-
-
-print(len(boxes), len(scores))
-
-new_boxes, new_scores = prune_low_conf(boxes, scores)
-new_boxes, new_scores = apply_nms(new_boxes, new_scores, iou_threshold=0.2)
-
-print(len(new_boxes), len(new_scores))
-
-
-
-
-
-
-hubble_custom = skimage.data.hubble_deep_field()
-
-for i, box in enumerate(new_boxes):
-    draw_bbox(
-        hubble_custom,
-        (box[0], box[1]),
-        (box[2], box[3]),
-        (randint(0,255), randint(0,255), randint(0,255)),
-        txt=f"{new_scores[i]:.2f}"
-    )
-
-plt.figure(figsize=(10,8))
-plt.imshow(hubble_custom)
-plt.axis("off");
-
-
+(.venv) user@user-desktop:~/vision-llm$ python Test_cam.py
+Error generated. /dvs/git/dirty/git-master_linux/multimedia/nvgstreamer/gst-nvarguscamera/gstnvarguscamerasrc.cpp, execute:825 No cameras available
+[ WARN:0@0.225] global cap_gstreamer.cpp:1728 open OpenCV | GStreamer warning: Cannot query video position: status=0, value=-1, duration=-1
+(Argus) Error EndOfFile: Unexpected error in reading socket (in src/rpc/socket/client/ClientSocketManager.cpp, function recvThreadCore(), line 277)
+(Argus) Error EndOfFile: Receive worker failure, notifying 1 waiting threads (in src/rpc/socket/client/ClientSocketManager.cpp, function recvThreadCore(), line 350)
+(Argus) Error InvalidState: Argus client is exiting with 1 outstanding client threads (in src/rpc/socket/client/ClientSocketManager.cpp, function recvThreadCore(), line 366)
+(Argus) Error EndOfFile: Receiving thread terminated with error (in src/rpc/socket/client/ClientSocketManager.cpp, function recvThreadWrapper(), line 379)
+(Argus) Error EndOfFile: Client thread received an error from socket (in src/rpc/socket/client/ClientSocketManager.cpp, function send(), line 145)
+(Argus) Error EndOfFile:  (propagating from src/rpc/socket/client/SocketClientDispatch.cpp, function dispatch(), line 92)
 
