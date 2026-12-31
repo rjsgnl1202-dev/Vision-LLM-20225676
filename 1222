@@ -1,10 +1,15 @@
-(.venv) user@user-desktop:~/vision-llm$ python Test_cam.py
-Error generated. /dvs/git/dirty/git-master_linux/multimedia/nvgstreamer/gst-nvarguscamera/gstnvarguscamerasrc.cpp, execute:825 No cameras available
-[ WARN:0@0.225] global cap_gstreamer.cpp:1728 open OpenCV | GStreamer warning: Cannot query video position: status=0, value=-1, duration=-1
-(Argus) Error EndOfFile: Unexpected error in reading socket (in src/rpc/socket/client/ClientSocketManager.cpp, function recvThreadCore(), line 277)
-(Argus) Error EndOfFile: Receive worker failure, notifying 1 waiting threads (in src/rpc/socket/client/ClientSocketManager.cpp, function recvThreadCore(), line 350)
-(Argus) Error InvalidState: Argus client is exiting with 1 outstanding client threads (in src/rpc/socket/client/ClientSocketManager.cpp, function recvThreadCore(), line 366)
-(Argus) Error EndOfFile: Receiving thread terminated with error (in src/rpc/socket/client/ClientSocketManager.cpp, function recvThreadWrapper(), line 379)
-(Argus) Error EndOfFile: Client thread received an error from socket (in src/rpc/socket/client/ClientSocketManager.cpp, function send(), line 145)
-(Argus) Error EndOfFile:  (propagating from src/rpc/socket/client/SocketClientDispatch.cpp, function dispatch(), line 92)
+Failed to load module "canberra-gtk-module"
+Loading src/models/YOLO/yolo11n_int8.engine for TensorRT inference...
+[12/31/2026-10:10:40] [TRT] [I] Loaded engine size: 5 MiB
+[12/31/2026-10:10:40] [TRT] [W] Using an engine plan file across different models of devices is not recommended and is likely to affect performance or even cause errors.
+[12/31/2026-10:10:40] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +8, now: CPU 0, GPU 10 (MiB)
+[보냄] {'id': 1798679529.0570679, 'event': 'person'}
+[보냄] {'id': 1798679570.2431388, 'event': 'person'}
+[보냄] {'id': 1798679641.3049328, 'event': 'person'}
+[보냄] {'id': 1798679663.0633802, 'event': 'start'}
+[보냄] {'text': '얼굴이 안 보여요', 'id': 1798679664.7172048, 'event': 'move'}
+[보냄] {'text': '얼굴이 안 보여요', 'id': 1798679670.754018, 'event': 'move'}
+[보냄] {'text': '얼굴이 안 보여요', 'id': 1798679676.7871604, 'event': 'move'}
+[보냄] {'text': '얼굴이 안 보여요', 'id': 1798679682.7761023, 'event': 'move'}
+[보냄] {'id': 1798679683.1340153, 'event': 'cancel'}
 
