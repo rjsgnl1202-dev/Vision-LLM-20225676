@@ -1,7 +1,11 @@
 cd ~/vision-llm
-USB=$(pactl list short sinks | cut -f2 | grep -i usb | head -n 1)
-echo "USB 스피커: $USB"
-pactl set-default-sink "$USB"
-pactl set-sink-mute "$USB" 0
-pactl set-sink-volume "$USB" 80%
-aplay "$(ls src/audio/voice/*.wav | head -n 1)"
+lsusb
+aplay -l
+pactl info | grep -i sink
+pactl list short sinks
+WAV=$(ls src/audio/voice/*.wav | head -n 1)
+ls -l "$WAV"
+for c in $(aplay -l | grep -i usb | sed 's/^[^0-9]*\([0-9]*\):.*/\1/' | sort -u); do
+  echo "=== USB 카드 $c"
+  pasuspender -- aplay -D plughw:$c,0 "$WAV"
+done
