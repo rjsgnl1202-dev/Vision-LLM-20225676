@@ -1,15 +1,7 @@
-Failed to load module "canberra-gtk-module"
-Loading src/models/YOLO/yolo11n_int8.engine for TensorRT inference...
-[12/31/2026-10:10:40] [TRT] [I] Loaded engine size: 5 MiB
-[12/31/2026-10:10:40] [TRT] [W] Using an engine plan file across different models of devices is not recommended and is likely to affect performance or even cause errors.
-[12/31/2026-10:10:40] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +8, now: CPU 0, GPU 10 (MiB)
-[보냄] {'id': 1798679529.0570679, 'event': 'person'}
-[보냄] {'id': 1798679570.2431388, 'event': 'person'}
-[보냄] {'id': 1798679641.3049328, 'event': 'person'}
-[보냄] {'id': 1798679663.0633802, 'event': 'start'}
-[보냄] {'text': '얼굴이 안 보여요', 'id': 1798679664.7172048, 'event': 'move'}
-[보냄] {'text': '얼굴이 안 보여요', 'id': 1798679670.754018, 'event': 'move'}
-[보냄] {'text': '얼굴이 안 보여요', 'id': 1798679676.7871604, 'event': 'move'}
-[보냄] {'text': '얼굴이 안 보여요', 'id': 1798679682.7761023, 'event': 'move'}
-[보냄] {'id': 1798679683.1340153, 'event': 'cancel'}
-
+cd ~/vision-llm
+USB=$(pactl list short sinks | cut -f2 | grep -i usb | head -n 1)
+echo "USB 스피커: $USB"
+pactl set-default-sink "$USB"
+pactl set-sink-mute "$USB" 0
+pactl set-sink-volume "$USB" 80%
+aplay "$(ls src/audio/voice/*.wav | head -n 1)"
